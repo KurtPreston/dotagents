@@ -86,7 +86,7 @@ Declare each server once, in `mcp/<name>.json`. The name must match `[a-z0-9][a-
 ```
 
 - `command` is required. `args`, `env`, `load`, and `tools` are optional, and any other key, such as `url`, is rejected. Only servers an agent launches as a local process are supported, though that process can connect to a hosted server, as `mcp-remote` does.
-- Name the program, not where it's installed. The installer resolves bare names on its own `PATH` and gives agents the absolute path, since GUI apps may not inherit your shell's `PATH`. Rerun it after switching version managers. `~/` and absolute paths work for programs that aren't on `PATH`.
+- Name the program, not where it's installed. For static servers, the installer looks up the command on `PATH` and gives agents its absolute path, since GUI apps may not inherit your shell's `PATH`. Rerun the installer after switching version managers. For on-demand servers, `mcp-call` looks up the command when you call the server, not during install. Both accept `~/` and absolute paths.
 - Don't put secrets in declarations. Use servers that sign in on their own, such as through OAuth.
 - `tools` limits which tools Copilot and Codex expose, such as to drop a server's write tools.
 
