@@ -112,7 +112,12 @@ export function fixture(t: TestContext) {
   }
   const apps = path.join(root, "applications");
   fs.mkdirSync(apps);
-  const env: Record<string, string> = { ...homes, PATH: bin, DOTAGENTS_APP_DIRS: apps };
+  const env: Record<string, string> = {
+    ...homes,
+    XDG_CONFIG_HOME: path.join(root, "xdg-config"),
+    PATH: bin,
+    DOTAGENTS_APP_DIRS: apps,
+  };
 
   const f = {
     root,

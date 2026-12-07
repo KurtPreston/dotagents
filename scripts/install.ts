@@ -13,6 +13,7 @@ import { addPlugin, readConfig } from "./plugins/config.ts";
 import { syncPlugins } from "./plugins/sync.ts";
 import { sync } from "./mcp/sync.ts";
 import { applySettings } from "./settings.ts";
+import { syncSupManifests } from "./sup.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HOME_NAMES = [
@@ -354,10 +355,16 @@ function main(argv: string[]): void {
     sync({ servers, targets, env: homes });
   }
 
-  // On a runner, point later steps at the homes just installed
+  // On a runner, point later steps at the homes just installed; otherwise register with sup
   if (runner) {
     const lines = HOME_NAMES.map((name) => `${name}=${homes[name]}\n`).join("");
     fs.appendFileSync(process.env.GITHUB_ENV ?? "", lines);
+  } else {
+    syncSupManifests({
+      repoRoot: REPO_ROOT,
+      remotePlugins: readConfig(REPO_ROOT),
+      env: process.env,
+    });
   }
   console.log("done");
 }
