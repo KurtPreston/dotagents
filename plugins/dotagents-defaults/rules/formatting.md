@@ -1,9 +1,8 @@
 ## Formatting
 
-Make references clickable Markdown links rather than bare names, paths, or numbers. Look up the URL when you don't have it (e.g. `gh pr view --json url` or a Slack permalink).
+Make every reference I might want to open a clickable Markdown link, not a bare name, path, or number. Naming the repository in front of a number, as in `app #123`, doesn't make it a link. If you don't know the URL, look it up, such as with `gh pr view --json url` or a search result's permalink.
 
-- **Files (chat only):** Use the repo-relative path as link text and the absolute path as target, e.g. [`src/auth/login.ts`](/Users/me/project/src/auth/login.ts) (append `#L42` or `#L42-L50` for lines; wrap targets with spaces in `<...>`). In files, commits, and PRs, use repo-relative paths instead — never leak local absolute paths.
-- **Issues, PRs, and tickets:** Link to the full URL (e.g. [acme/app#123](https://github.com/acme/app/pull/123)) in chat, Slack drafts, and task notes. On GitHub (PRs, comments, commits), `#123` / `owner/repo#123` auto-links.
-- **Slack:** Link canvases as `https://WORKSPACE.enterprise.slack.com/docs/TEAM_ID/FILE_ID` (add `?focus_section_id=SECTION_ID` for a section) and messages/threads with their permalink.
-- **Rules and docs:** When citing a rule (from `AGENTS.md`, best practices, or a checklist), link the file and section heading or line range rather than naming it bare.
-
+- **Files in chat responses:** Use the repository-relative path as the link text and the absolute path as the target, such as [`src/auth/login.ts`](/Users/me/project/src/auth/login.ts). Editors like Zed open absolute targets reliably, while relative ones may not. Add `#L42` or `#L42-L50` for lines, and wrap targets with spaces in angle brackets. In files, commits, and pull requests, use repository-relative paths, since absolute paths on my machine don't resolve there and are private.
+- **Issues, pull requests, and tickets:** Link the full URL, such as [acme/app#123](https://github.com/acme/app/pull/123) or [ABC-42](https://linear.app/acme/issue/ABC-42). On GitHub itself, `#123` and `owner/repo#123` link on their own, so the short form is fine there.
+- **Slack:** Link messages and threads by permalink. Link canvases as `https://WORKSPACE.enterprise.slack.com/docs/TEAM_ID/FILE_ID`, adding `?focus_section_id=SECTION_ID` to point at a section.
+- **Rules:** When citing a rule from an `AGENTS.md`, best-practices doc, or checklist, link the file and section, such as [`src/neo/AGENTS.md` § Minimize caching](https://github.com/acme/app/blob/main/src/neo/AGENTS.md#minimize-caching), so I can check the wording before acting on it. Link the copy that was enforced, usually the default branch. If a rule has no file, say so and link the closest written rule.

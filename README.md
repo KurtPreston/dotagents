@@ -30,21 +30,23 @@ Share a `dotagents.jsonc` with teammates to give them the same plugin set. Rerun
 | GitHub Copilot | `~/.copilot/copilot-instructions.md` symlink | `~/.agents/skills/` | `~/.copilot/mcp-config.json`                       |
 | Codex          | `~/.codex/AGENTS.md` symlink                 | `~/.agents/skills/` | `mcp_servers` in `~/.codex/config.toml`            |
 
-Existing user-managed instruction files, skills, scripts, and hand-added MCP servers are never overwritten; conflicts fail before any write.
+With no agents named, the installer configures each agent whose command is on `PATH` or whose macOS app is installed. It never overwrites instruction files, skills, scripts, or MCP servers you added by hand, and it checks for conflicts before changing anything.
 
 ## Plugins
 
-Plugins live under `plugins/<name>/` and can contain any combination of:
+A plugin is a folder under `plugins/` with any of:
 
-- `rules/*.md` — concatenated into the generated `AGENTS.md` (prefix `_` to load first).
-- `skills/<name>/` — symlinked into each agent's skills directory.
-- `scripts/*` — executables symlinked into `~/.agents/bin/`.
-- `mcp/<name>.json` — static or on-demand MCP server declarations (on-demand servers run via `~/.agents/bin/mcp-call`).
-- `settings/{zed,claude,copilot}.json` — app settings overlays merged minimally with backups.
+- `rules/*.md`: standing instructions, joined into the generated `AGENTS.md`.
+- `skills/<name>/`: skills, linked into each agent's skills folder.
+- `scripts/*`: executables, linked into `~/.agents/bin/` so rules and skills can call them by one path.
+- `mcp/<name>.json`: MCP servers, either installed in every agent or called on demand through `~/.agents/bin/mcp-call`.
+- `settings/{zed,claude,copilot}.json`: app settings to enforce.
 
-`plugins/dotagents-defaults/` is the built-in plugin (universal rules plus `/deliberate`, `/ghostwrite`, `/handoff`, and `/wrap-up`). All other folders under `plugins/` are git-ignored and managed via `dotagents.jsonc` or kept local.
+`AGENTS.md` is generated, so don't edit it. Change a plugin's `rules/` in the plugin's own repository, commit there, and rerun `./install.sh`.
 
-See [docs/reference.md](docs/reference.md) for remote plugin options, environment overrides, the GitHub/Gitea Actions runner (`action.yml`), settings merge semantics, and MCP server details.
+`plugins/dotagents-defaults/` is the built-in plugin, with universal rules and the `/deliberate`, `/ghostwrite`, `/handoff`, and `/wrap-up` skills. Git ignores every other folder under `plugins/`. List remote plugins in `dotagents.jsonc`; anything else there is local-only.
+
+[docs/reference.md](docs/reference.md) covers plugin options and precedence, environment overrides, running on CI, and how settings and MCP servers are merged.
 
 ## Development
 
@@ -58,3 +60,5 @@ npm run format:check
 npm test
 bash -n install.sh
 ```
+
+Tests use temporary homes, never your real agent settings.
