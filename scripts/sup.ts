@@ -38,9 +38,12 @@ export function syncSupManifests({ repoRoot, remotePlugins, env }: SupOptions): 
   });
   const installScript = path.join(repoRoot, "install.sh");
   for (const plugin of remotePlugins) {
-    const filename = `dotagents-${plugin.name}.json`;
+    const manifestName = plugin.name.startsWith("dotagents-")
+      ? plugin.name
+      : `dotagents-${plugin.name}`;
+    const filename = `${manifestName}.json`;
     desired.set(filename, {
-      name: `dotagents-${plugin.name}`,
+      name: manifestName,
       type: "git",
       dir: path.join(repoRoot, "plugins", plugin.name),
       ...(plugin.ref !== undefined && { branch: plugin.ref }),
