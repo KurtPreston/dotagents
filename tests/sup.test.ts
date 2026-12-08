@@ -11,12 +11,12 @@ test("syncSupManifests writes dotagents + per-plugin manifests and prunes remove
     const repoRoot = path.join(tmp, "dotagents");
     const env = { HOME: tmp, XDG_CONFIG_HOME: path.join(tmp, "xdg") };
 
-    // First sync with two remote plugins (one pinned to a branch).
+    // First sync with two remote plugins (one pinned to a branch, one already prefixed).
     syncSupManifests({
       repoRoot,
       remotePlugins: [
         { name: "alpha", git: "git@example.com:org/alpha.git", ref: "main" },
-        { name: "beta", git: "git@example.com:org/beta.git" },
+        { name: "dotagents-beta", git: "git@example.com:org/dotagents-beta.git" },
       ],
       env,
     });
@@ -40,6 +40,10 @@ test("syncSupManifests writes dotagents + per-plugin manifests and prunes remove
       branch: "main",
       post_update: path.join(repoRoot, "install.sh"),
     });
+
+    const betaManifest = JSON.parse(fs.readFileSync(path.join(dir, "dotagents-beta.json"), "utf8"));
+    assert.equal(betaManifest.name, "dotagents-beta");
+    assert.equal(fs.existsSync(path.join(dir, "dotagents-dotagents-beta.json")), false);
 
     // Drop an unrelated manifest and remove beta; verify beta is pruned and unrelated stays.
     fs.writeFileSync(path.join(dir, "dotfiles.json"), "{}\n");
