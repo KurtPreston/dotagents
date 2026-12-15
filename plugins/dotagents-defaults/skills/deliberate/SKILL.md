@@ -1,6 +1,6 @@
 ---
 name: deliberate
-description: Help settle a difficult decision through independent proposals, evidence-based critique, and revision by two or more different models. Use when the user invokes /deliberate or explicitly asks different models to deliberate, debate, or compare approaches. Produces a recommendation with dissent and uncertainty, not an implementation.
+description: Settle a hard decision via multi-model proposals, critique, and revision (recommendation only, no implementation). Use for /deliberate or when asked to have models debate approaches.
 ---
 
 # Deliberate
