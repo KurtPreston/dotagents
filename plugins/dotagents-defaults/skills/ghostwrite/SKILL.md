@@ -1,6 +1,6 @@
 ---
 name: ghostwrite
-description: Have a subagent running a different model write prose for others to read — pull request descriptions, Slack messages, emails, issue comments, review replies — from a full brief of this session's context, then fact-check its draft. Use when a rule names a writing model for that kind of prose, or when the user asks for a different model to write something.
+description: Have a subagent on another model draft external prose (PRs, Slack, email, comments) and fact-check it. Use when a rule names a writing model or the user asks another model to write.
 ---
 
 # Ghostwrite

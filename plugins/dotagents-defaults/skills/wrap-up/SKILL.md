@@ -1,6 +1,6 @@
 ---
 name: wrap-up
-description: Before the user closes a session, inventory everything it touched — requests, promises, proposals, drafts, changes, and running work — check each against its live state, and list anything still open, most important first, so the user can decide its fate. Use when the user runs /wrap-up, or asks whether anything is left, whether there are lingering threads, or whether it's safe to close the session.
+description: Inventory everything a session touched, verify live state, and list remaining open items before closing. Use for /wrap-up or when asked if anything is left or safe to close.
 ---
 
 # Wrap Up

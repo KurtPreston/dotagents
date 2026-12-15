@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write a self-contained prompt that lets a fresh agent session resume or execute work from this one. Use when the user asks for a prompt to resume, to start a new session, or to hand a plan to another agent or model.
+description: Write a self-contained prompt so a fresh agent session can resume or execute this work. Use when asked for a resume/handoff prompt or to pass a plan to another agent.
 ---
 
 # Handoff
