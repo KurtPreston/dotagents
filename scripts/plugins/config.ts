@@ -14,6 +14,7 @@ export interface RemotePlugin {
 }
 
 const NAME_PATTERN = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+const WORKER_RULE_PATTERN = /^[A-Za-z0-9_-][A-Za-z0-9._-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$/;
 const NEW_CONFIG = `// Remote plugins dotagents clones into plugins/ and updates on every install.
 // See dotagents.example.jsonc for the format.
 {
@@ -67,6 +68,32 @@ export function readConfig(repoRoot: string): RemotePlugin[] {
     seen.add(name);
   }
   return entries;
+}
+
+// Optional allowlist of "<plugin>/<file.md>" rules to bundle into AGENTS-worker.md
+export function readWorkerRules(repoRoot: string): string[] {
+  const file = configPath(repoRoot);
+  if (!fs.existsSync(file)) {
+    return [];
+  }
+  const text = decodeUtf8(fs.readFileSync(file), file);
+  const { workerRules = [] } = parseDocument(text, { label: file, jsonc: true }).value;
+  if (!Array.isArray(workerRules)) {
+    throw new InstallError(`${file}: workerRules must be an array`);
+  }
+
+  // Validate each "<plugin>/<rule.md>" entry and reject duplicates
+  const seen = new Set<string>();
+  return workerRules.map((entry, index) => {
+    if (typeof entry !== "string" || !WORKER_RULE_PATTERN.test(entry)) {
+      throw new InstallError(`${file}: workerRules[${index}] must be '<plugin>/<file.md>'`);
+    }
+    if (seen.has(entry)) {
+      throw new InstallError(`${file}: worker rule '${entry}' is listed twice`);
+    }
+    seen.add(entry);
+    return entry;
+  });
 }
 
 // A plugin name from its repository URL, such as team-agents from git@host:org/team-agents.git
