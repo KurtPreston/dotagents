@@ -10,6 +10,10 @@ Two plugins can't provide a skill, script, or MCP server with the same name, or 
 
 `AGENTS.md` starts with a marker comment, and the installer refuses to replace an `AGENTS.md` without one. Move hand-written instructions into a plugin's `rules/` first.
 
+### Worker rule bundle
+
+Add an optional `"workerRules"` array of `"<plugin>/<file.md>"` entries to `dotagents.jsonc` to also generate `AGENTS-worker.md` with only those rules, in the order listed. Use it for isolated workers (such as Bekk container jobs) that should inherit code style and PR formatting rules without interactive, publishing, or board-access instructions.
+
 ### Remote plugins
 
 List remote plugins in `dotagents.jsonc` at the repository root. Git ignores it; see `dotagents.example.jsonc`.

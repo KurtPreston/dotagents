@@ -9,4 +9,9 @@
   "plugins": [
     // { "name": "team", "git": "git@github.com:example/team-agents.git", "ref": "main" }
   ],
+  // Optional allowlist of "<plugin>/<file.md>" rules bundled into AGENTS-worker.md for isolated workers.
+  // "workerRules": [
+  //   "dotagents-defaults/documentation.md",
+  //   "team/code-style.md",
+  // ],
 }
